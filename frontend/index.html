@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Interview Coach</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="banner" class="banner" role="alert" hidden></div>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="kicker" id="kicker"></p>
+      <h1 id="title"></h1>
+      <p class="lede" id="lede"></p>
+    </div>
+  </header>
+  <div class="scallop" aria-hidden="true"></div>
+  <main class="sheet">
+    <section id="setup">
+      <form id="setup-form" novalidate>
+        <label class="field">
+          <span class="field-label">Topic</span>
+          <input class="topic" id="topic" type="text" name="topic" value="Binary search trees" maxlength="80">
+          <span class="hint">1 to 80 characters, one technical subject, such as hashing or system design.</span>
+        </label>
+        <p class="field-error" id="topic-error" hidden>Enter a topic first.</p>
+        <fieldset class="choices">
+          <legend>Difficulty</legend>
+          <div class="choice-list">
+            <label class="choice"><input type="radio" name="difficulty" value="Easy"><span class="choice-name">Easy</span><span class="choice-note">Definitions, happy paths, and a nudge if you stall.</span></label>
+            <label class="choice"><input type="radio" name="difficulty" value="Medium" checked><span class="choice-name">Medium</span><span class="choice-note">A direct question, then a probe on whatever you skipped.</span></label>
+            <label class="choice"><input type="radio" name="difficulty" value="Hard"><span class="choice-name">Hard</span><span class="choice-note">Edge cases, tradeoffs, and less time on the obvious answer.</span></label>
+          </div>
+        </fieldset>
+        <button class="button" id="start-btn" type="submit">Start interview</button>
+      </form>
+    </section>
+
+    <section id="interview" hidden>
+      <p class="status"><span id="qnum"></span><span id="state"></span></p>
+      <ol class="transcript" id="transcript"></ol>
+      <form class="composer" id="composer" novalidate>
+        <label class="field">
+          <span class="field-label">Your answer</span>
+          <textarea class="answer" id="answer" name="answer" maxlength="4000"></textarea>
+        </label>
+        <div class="composer-row">
+          <button class="button" id="send-btn" type="submit">Send answer</button>
+          <p class="fine">Six questions at most.</p>
+        </div>
+      </form>
+      <div class="done" id="done" hidden>
+        <button class="button" id="report-btn" type="button">See my report</button>
+      </div>
+    </section>
+
+    <section id="report" hidden>
+      <div class="score-row">
+        <p class="score"><span class="score-num" id="score"></span><span class="score-of">/ 100</span></p>
+        <p class="verdict" id="verdict"></p>
+      </div>
+      <section class="block"><h2>Strengths</h2><ol id="strengths"></ol></section>
+      <section class="block"><h2>Things to improve</h2><ol id="improve"></ol></section>
+      <section class="block"><h2>Topics to revise</h2><ol id="revise"></ol></section>
+      <button class="button button-ghost" id="again-btn" type="button">New interview</button>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="site-footer-inner"><p class="footer-note">Interviews live in server memory. If the server restarts, start a new one.</p></div></footer>
+  <script src="app.js"></script>
+</body>
+</html>
